@@ -32,3 +32,6 @@ Route::post('/login', [AuthController::class, 'login'])
     ->middleware('guest')->name('login.proses');
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')->name('logout');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware(['guest', 'throttle:login'])
+    ->name('login.proses');
