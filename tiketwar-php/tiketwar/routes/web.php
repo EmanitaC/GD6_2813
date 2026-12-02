@@ -3,7 +3,6 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KonserController;
 use App\Http\Controllers\LaporanController;
-use App\Http\Controllers\AuthController;
 
 // Halaman publik
 Route::get('/', function () {
