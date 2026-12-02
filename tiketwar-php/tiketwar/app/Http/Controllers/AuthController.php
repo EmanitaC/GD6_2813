@@ -43,4 +43,23 @@ class AuthController extends Controller
 
         return redirect()->route('home');
     }
+
+    public function editPassword()
+    {
+        return view('akun.password');
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $data = $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'password' => ['required', 'min:8', 'confirmed'],
+        ]);
+
+        $request->user()->update([
+            'password' => $data['password'],
+        ]);
+
+        return redirect('/pesanan')->with('status', 'Kata sandi berhasil diperbarui.');
+    }
 }

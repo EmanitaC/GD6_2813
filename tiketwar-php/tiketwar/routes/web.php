@@ -1,8 +1,10 @@
 <?php
 
+use Illuminate\Http\Request;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KonserController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\PesananController;
 
 // Halaman publik
 Route::get('/', function () {
@@ -32,3 +34,9 @@ Route::post('/login', [AuthController::class, 'login'])
     ->middleware('guest')->name('login.proses');
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')->name('logout');
+Route::get('/akun/password', [AuthController::class, 'editPassword'])
+    ->middleware('auth')
+    ->name('akun.password');
+Route::put('/akun/password', [AuthController::class, 'updatePassword'])
+    ->middleware('auth')
+    ->name('akun.password.update');
