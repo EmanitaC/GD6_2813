@@ -28,3 +28,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/admin/pesanan', [PesananController::class, 'index'])
         ->name('api.admin.pesanan.index');
 });
+Route::get('/admin/pesanan', [PesananController::class, 'index'])
+    ->middleware('abilities:pesanan:baca')
+    ->name('api.admin.pesanan.index');
