@@ -20,14 +20,19 @@ Route::post('/konser/{konser}/pesanan', [PesananController::class, 'store'])
     ->whereNumber('konser')->name('api.pesanan.store');
 
 Route::post('/login', [TokenController::class, 'store'])
+    ->middleware('throttle:login')
     ->name('api.login');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [TokenController::class, 'destroy'])
         ->name('api.logout');
     Route::get('/admin/pesanan', [PesananController::class, 'index'])
+        ->middleware('abilities:pesanan:baca')
         ->name('api.admin.pesanan.index');
+    Route::post('/konser', [KonserController::class, 'store'])
+        ->name('api.konser.store');
+    Route::put('/konser/{konser}', [KonserController::class, 'update'])
+        ->name('api.konser.update');
+    Route::delete('/konser/{konser}', [KonserController::class, 'destroy'])
+        ->name('api.konser.destroy');
 });
-Route::get('/admin/pesanan', [PesananController::class, 'index'])
-    ->middleware('abilities:pesanan:baca')
-    ->name('api.admin.pesanan.index');
