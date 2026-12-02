@@ -9,11 +9,16 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class KonserController extends Controller
 {
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request)
     {
-        $daftarKonser = Konser::with('promotor')->orderBy('tanggal')->get();
+        $kota = $request->query('kota');
 
-        return KonserResource::collection($daftarKonser);
+        $konser = Konser::query()
+            ->when($kota, fn ($q, $kota) => $q->where('kota', $kota))
+            ->latest()
+            ->get();
+
+        return KonserResource::collection($konser);
     }
 
     public function show(Konser $konser): KonserResource
