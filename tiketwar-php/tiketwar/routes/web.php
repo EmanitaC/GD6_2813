@@ -1,51 +1,20 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KonserController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PromotorController;
-use App\Models\Konser;
-use App\Models\Promotor;
-use App\Http\Controllers\PesananController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\AuthController;
 
+// Halaman publik
 Route::get('/', function () {
-    $jumlahKonser = Konser::count();
-    $jumlahPromotor = Promotor::count();
-    $totalSisa = Konser::sum('sisa');
-
-    return view('home', compact('jumlahKonser', 'jumlahPromotor', 'totalSisa'));
+    return view('home');
 })->name('home');
-
 Route::view('/tentang', 'about')->name('tentang');
-
 Route::get('/konser', [KonserController::class, 'index'])->name('konser.index');
-Route::get('/konser/create', [KonserController::class, 'create'])
-    ->name('konser.create'); // BARU
-Route::post('/konser', [KonserController::class, 'store'])
-    ->name('konser.store'); // BARU
-
 Route::get('/konser/{id}', [KonserController::class, 'show'])
     ->whereNumber('id')->name('konser.detail');
-Route::get('/konser/{id}/edit', [KonserController::class, 'edit'])
-    ->whereNumber('id')->name('konser.edit'); // BARU
-Route::put('/konser/{id}', [KonserController::class, 'update'])
-    ->whereNumber('id')->name('konser.update'); // BARU
-Route::delete('/konser/{id}', [KonserController::class, 'destroy'])
-    ->whereNumber('id')->name('konser.destroy');
-Route::get('/promotor', [PromotorController::class, 'index'])
-    ->name('promotor.index');
-Route::get('/promotor/create', [PromotorController::class, 'create'])
-    ->name('promotor.create');
-Route::post('/promotor', [PromotorController::class, 'store'])
-    ->name('promotor.store');
-Route::get('/promotor/{id}/edit', [PromotorController::class, 'edit'])
-    ->whereNumber('id')->name('promotor.edit');
-Route::put('/promotor/{id}', [PromotorController::class, 'update'])
-    ->whereNumber('id')->name('promotor.update');
-Route::delete('/promotor/{id}', [PromotorController::class, 'destroy'])
-    ->whereNumber('id')->name('promotor.destroy');
-// Transaksi dan Laporan: pesanan
+
+// Pelanggan memesan tiket tanpa login
 Route::get('/konser/{konser}/pesan', [PesananController::class, 'create'])
     ->whereNumber('konser')->name('pesanan.create');
 Route::post('/konser/{konser}/pesan', [PesananController::class, 'store'])
