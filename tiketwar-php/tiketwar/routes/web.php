@@ -7,6 +7,7 @@ use App\Models\Konser;
 use App\Models\Promotor;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
     $jumlahKonser = Konser::count();
@@ -57,3 +58,9 @@ Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
     ->whereNumber('pesanan')->name('pesanan.batal');
 Route::get('/laporan', [LaporanController::class, 'index']) // BARU
     ->name('laporan.index'); // BARU
+Route::get('/login', [AuthController::class, 'showLogin'])
+    ->middleware('guest')->name('login');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('guest')->name('login.proses');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')->name('logout');
