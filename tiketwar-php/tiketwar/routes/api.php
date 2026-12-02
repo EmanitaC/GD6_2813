@@ -29,10 +29,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/admin/pesanan', [PesananController::class, 'index'])
         ->middleware('abilities:pesanan:baca')
         ->name('api.admin.pesanan.index');
+
     Route::post('/konser', [KonserController::class, 'store'])
         ->name('api.konser.store');
     Route::put('/konser/{konser}', [KonserController::class, 'update'])
         ->name('api.konser.update');
     Route::delete('/konser/{konser}', [KonserController::class, 'destroy'])
         ->name('api.konser.destroy');
+    
+    Route::patch('/pesanan/{pesanan}/bayar', [PesananController::class, 'bayar'])
+        ->name('api.pesanan.bayar');
+    Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
+        ->name('api.pesanan.batal');
 });

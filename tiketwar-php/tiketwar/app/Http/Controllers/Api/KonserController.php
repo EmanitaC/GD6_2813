@@ -8,6 +8,7 @@ use App\Models\Konser;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class KonserController extends Controller
 {
@@ -69,5 +70,40 @@ class KonserController extends Controller
         $konser->delete();
 
         return response()->noContent();
+    }
+
+    public function bayar(Pesanan $pesanan)
+    {
+        return DB::transaction(function () use ($pesanan) {
+            $locked = Pesanan::where('id', $pesanan->id)->lockForUpdate()->first();
+
+            if ($locked->status !== 'menunggu_bayar') {
+                return response()->json([
+                    'message' => 'Hanya pesanan berstatus menunggu_bayar yang dapat dibayar.',
+                ], 409);
+            }
+
+            $locked->update(['status' => 'lunas']);
+
+            return new PesananResource($locked);
+        });
+    }
+
+    public function batal(Pesanan $pesanan)
+    {
+        return DB::transaction(function () use ($pesanan) {
+            $locked = Pesanan::where('id', $pesanan->id)->lockForUpdate()->first();
+
+            if ($locked->status !== 'menunggu_bayar') {
+                return response()->json([
+                    'message' => 'Hanya pesanan berstatus menunggu_bayar yang dapat dibatalkan.',
+                ], 409);
+            }
+
+            $locked->update(['status' => 'batal']);
+            $locked->konser()->increment('sisa', $locked->jumlah);
+
+            return new PesananResource($locked);
+        });
     }
 }
