@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\KonserController;
 use App\Http\Controllers\Api\PesananController;
 use App\Http\Controllers\Api\TokenController;
+use App\Http\Controllers\Api\LaporanController as ApiLaporanController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -41,4 +42,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->name('api.pesanan.bayar');
     Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
         ->name('api.pesanan.batal');
+
+    Route::get('/admin/laporan', [ApiLaporanController::class, 'index'])
+        ->name('api.admin.laporan');
 });
