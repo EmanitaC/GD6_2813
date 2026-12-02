@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         $harmoni = Promotor::create([
             'nama' => 'Harmoni Entertainment',
             'kontak' => 'info@harmoni.test',
-        ]);
+        ]);=
 
         $jogja = Promotor::create([
             'nama' => 'Jogja Sound Project',
@@ -71,5 +71,6 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(PesananSeeder::class);
+        $this->call(AdminSeeder::class);
     }
 }
