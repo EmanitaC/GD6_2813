@@ -19,7 +19,6 @@ Route::get('/konser/{konser}', [KonserController::class, 'show'])
     ->whereNumber('konser')->name('api.konser.show');
 Route::post('/konser/{konser}/pesanan', [PesananController::class, 'store'])
     ->whereNumber('konser')->name('api.pesanan.store');
-
 Route::post('/login', [TokenController::class, 'store'])
     ->middleware('throttle:login')
     ->name('api.login');
